@@ -1,0 +1,97 @@
+/*Desafio: Calculadora de Custo de Frete
+​Contexto:
+Você foi contratado por uma empresa de e-commerce para desenvolver um sistema que calcula o custo de frete de um produto. O cálculo é baseado no peso do pacote e na região de destino do cliente.
+
+​Objetivo:
+Criar um programa que solicita ao usuário o peso de um pacote e a região de destino. Com base nesses dados, o programa deve calcular e exibir o custo total do frete.
+
+​Requisitos:
+
+​Mensagem de Boas-vindas: O programa deve começar exibindo uma mensagem de boas-vindas, como "--- Calculadora de Frete Express ---".
+​Entrada de Dados:
+​Pergunte ao usuário o peso do pacote em quilogramas (kg). Este valor deve ser tratado como um número decimal (float).
+​Apresente ao usuário as opções de região de destino com um código numérico:
+​1 - Sul
+​2 - Sudeste
+​3 - Centro-Oeste
+​4 - Nordeste
+​5 - Norte
+​Peça ao usuário para digitar o código da região de destino. Este valor deve ser tratado como um número inteiro (int).
+​Contas Aritméticas (Cálculo da Taxa Base):
+​O custo base do frete é de R$ 1.50 por kg.
+​Calcule a taxa base multiplicando o peso do pacote por este valor.
+​Lógica Condicional (if, elif, else):
+​Aplique um multiplicador sobre a taxa base de acordo com a região de destino escolhida:
+​Se a região for Sul (1), o multiplicador é 1.2 (acréscimo de 20%).
+​Se não, se a região for Sudeste (2), o multiplicador é 1.0 (sem acréscimo).
+​Se não, se a região for Centro-Oeste (3), o multiplicador é 1.4 (acréscimo de 40%).
+​Se não, se a região for Nordeste (4), o multiplicador é 1.7 (acréscimo de 70%).
+​Se não, se a região for Norte (5), o multiplicador é 2.0 (acréscimo de 100%).
+​Caso contrário (se o usuário digitar um código inválido), o programa deve exibir uma mensagem de erro como "Região inválida. Por favor, reinicie o programa." e não mostrar nenhum cálculo.
+​Saída de Dados:
+​Se a região for válida, exiba um resumo claro para o usuário contendo:
+​O peso do pacote.
+​A taxa base calculada.
+​A região de destino (por extenso, ex: "Sul").
+​O custo final do frete (taxa base * multiplicador), formatado com duas casas decimais.*/
+==============================================================================================================================================================================================
+
+#include<stdio.h>
+#include<stdlib.h>
+#include<string.h> // usar strcpy
+
+int main(){
+    
+    float pac_peso, fre_base, taxa_base, final_cust;
+    int reg_user;
+    char regiao[30]; // Alterado para array de caracteres
+    fre_base = 1.50;
+    
+    
+    printf("--- Calculadora de Frete Express ---\n");
+    
+    printf("Qual o peso do pacote em KG?: ");
+    scanf("%f", &pac_peso);
+    
+    taxa_base = pac_peso * fre_base;
+    
+    printf("Qual a regiao que voce se encontra no Brasil?\n");
+    printf("1 - Sul\n2 - Sudeste\n3 - Centro-Oeste\n4 - Nordeste\n5 - Norte\n");
+    printf("\n");
+    printf("Digite o numero da região que voce se encontra: ");
+    scanf("%d", &reg_user);
+    
+    if (reg_user == 1){
+        final_cust = taxa_base * 1.20;
+        strcpy(regiao, "Sul");// Usar strcpy para copiar string
+    }else if (reg_user == 2){
+        final_cust = taxa_base * 1.00;
+        strcpy(regiao, "Sudeste");
+    }else if (reg_user == 3){
+        final_cust = taxa_base * 1.40;
+        strcpy(regiao, "Centro-Oeste");
+    }else if (reg_user == 4){
+        final_cust = taxa_base * 1.70;
+        strcpy(regiao, "Nordeste");
+    }else if (reg_user == 5){
+        final_cust = taxa_base * 2.0;
+        strcpy(regiao, "Norte");
+    
+    }else{
+        printf("\n");
+        printf("Regiao invalida. Por favor, reinicie o programa.\n");
+        system("pause");
+        return 1;
+    }
+    
+    printf("--- Recibo ---\n");
+    printf("\n");
+    printf("Peso do pacote: %.2f KG \n", pac_peso);
+    printf("O preço com a taxa: R$%.2f\n", taxa_base);
+    printf("A regiao que voce se encontra: %s\n", regiao);
+    printf("O custo final: R$%.2f", final_cust);
+    
+    system("pause");
+    return 0;
+}
+
